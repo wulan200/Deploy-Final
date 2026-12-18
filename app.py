@@ -21,6 +21,121 @@ import plots as PL
 
 st.set_page_config(page_title="Pola Cuaca Harian Bima", page_icon="🌦️", layout="wide")
 
+
+# ---------------------------------------------------------------------------
+# TEMA VISUAL — LIGHT BLUE & WHITE
+# Hanya mengatur tampilan; tidak mengubah alur analisis penelitian.
+# ---------------------------------------------------------------------------
+st.markdown(
+    """
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+        --bg: #f5f9ff;
+        --surface: #ffffff;
+        --blue: #3b82f6;
+        --blue-dark: #1d4ed8;
+        --blue-soft: #eaf3ff;
+        --navy: #172b4d;
+        --muted: #64748b;
+        --border: #e2eaf5;
+    }
+
+    html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
+    .stApp { background: var(--bg); color: var(--navy); }
+    [data-testid="stHeader"] { background: rgba(245,249,255,.88); }
+    [data-testid="stMainBlockContainer"] { padding-top: 2rem; padding-bottom: 3rem; max-width: 1440px; }
+
+    h1, h2, h3 { color: var(--navy) !important; letter-spacing: -0.035em; font-weight: 700 !important; }
+    h1 { font-size: 2rem !important; }
+    h2 { font-size: 1.45rem !important; }
+    h3 { font-size: 1.12rem !important; }
+    p, li, label, .stMarkdown { color: #334155; }
+    [data-testid="stCaptionContainer"] { color: var(--muted); }
+
+    /* Sidebar */
+    [data-testid="stSidebar"] { background: #eef5ff; border-right: 1px solid #dce8f8; }
+    [data-testid="stSidebar"] > div:first-child { padding-top: 1.5rem; }
+    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 { color: var(--navy) !important; }
+    [data-testid="stSidebar"] [role="radiogroup"] { gap: .35rem; }
+    [data-testid="stSidebar"] [role="radiogroup"] label {
+        background: rgba(255,255,255,.72); border: 1px solid transparent;
+        border-radius: 10px; padding: .55rem .7rem; transition: all .18s ease;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label:hover { background: #fff; border-color: #c7dcfa; }
+    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+        background: #dcecff; border-color: #b7d4ff; color: var(--blue-dark); font-weight: 700;
+    }
+
+    /* Buttons */
+    .stButton > button, .stDownloadButton > button {
+        border-radius: 10px; border: 1px solid #c6dcfb; background: var(--blue);
+        color: #fff; font-weight: 600; padding: .55rem 1rem;
+        transition: all .18s ease; box-shadow: 0 2px 5px rgba(37,99,235,.12);
+    }
+    .stButton > button:hover, .stDownloadButton > button:hover {
+        background: var(--blue-dark); border-color: var(--blue-dark); color: #fff;
+        transform: translateY(-1px);
+    }
+    .stButton > button:focus, .stDownloadButton > button:focus { box-shadow: 0 0 0 .2rem rgba(59,130,246,.2); }
+
+    /* Cards and metrics */
+    [data-testid="stMetric"] {
+        background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+        padding: 1rem 1.1rem; box-shadow: 0 3px 12px rgba(30,64,175,.045);
+    }
+    [data-testid="stMetricLabel"] { color: var(--muted); font-weight: 600; }
+    [data-testid="stMetricValue"] { color: var(--blue-dark); font-weight: 750; }
+    [data-testid="stMetricDelta"] { font-size: .82rem; }
+
+    /* Tabs */
+    .stTabs [data-baseweb="tab-list"] { gap: .35rem; border-bottom: 1px solid var(--border); }
+    .stTabs [data-baseweb="tab"] {
+        background: transparent; border-radius: 9px 9px 0 0; padding: .65rem .9rem;
+        color: #64748b; font-weight: 600;
+    }
+    .stTabs [aria-selected="true"] { color: var(--blue-dark) !important; background: var(--blue-soft); }
+    .stTabs [data-baseweb="tab-highlight"] { background: var(--blue); }
+
+    /* Tables */
+    [data-testid="stDataFrame"], [data-testid="stTable"] {
+        border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+        background: #fff;
+    }
+    [data-testid="stDataFrame"] [role="columnheader"] { background: #edf5ff; }
+
+    /* Inputs and select boxes */
+    [data-baseweb="select"] > div, [data-baseweb="input"] > div,
+    [data-testid="stTextInput"] input { border-radius: 9px; border-color: #d7e3f2; }
+    [data-baseweb="select"] > div:focus-within, [data-baseweb="input"] > div:focus-within {
+        border-color: var(--blue) !important; box-shadow: 0 0 0 1px var(--blue);
+    }
+
+    /* Alerts, expanders, and dividers */
+    [data-testid="stAlert"] { border-radius: 11px; border: 1px solid var(--border); }
+    [data-testid="stExpander"] {
+        background: #fff; border: 1px solid var(--border); border-radius: 12px;
+        overflow: hidden; margin-bottom: .5rem;
+    }
+    hr { border-color: var(--border); }
+
+    /* Charts */
+    [data-testid="stImage"] img { border-radius: 10px; }
+    [data-testid="stPlotlyChart"], [data-testid="stVegaLiteChart"] {
+        background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: .5rem;
+    }
+
+    @media (max-width: 768px) {
+        [data-testid="stMainBlockContainer"] { padding: 1.2rem 1rem 2rem; }
+        h1 { font-size: 1.55rem !important; }
+        .stTabs [data-baseweb="tab"] { padding: .5rem .55rem; font-size: .82rem; }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # ---------------------------------------------------------------------------
 # INFORMASI ARTIKEL — ISI SENDIRI (tidak terdapat pada kode penelitian)
 # Biarkan "" bila tidak ingin ditampilkan.
