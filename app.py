@@ -54,6 +54,35 @@ st.markdown(
     p, li, label, .stMarkdown { color: #334155; }
     [data-testid="stCaptionContainer"] { color: var(--muted); }
 
+    /* Beranda: hero visual cuaca */
+    .weather-hero {
+        position: relative; overflow: hidden; min-height: 510px;
+        display: flex; flex-direction: column; justify-content: center;
+        padding: clamp(2rem, 5vw, 4.5rem); margin: .25rem 0 1.5rem;
+        border-radius: 24px; color: #fff;
+        background-image:
+            linear-gradient(90deg, rgba(5, 31, 75, .92) 0%, rgba(12, 67, 133, .72) 55%, rgba(15, 73, 139, .22) 100%),
+            url('https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=2000&q=85');
+        background-size: cover; background-position: center;
+        box-shadow: 0 18px 45px rgba(30, 64, 175, .18);
+    }
+    .weather-hero h1 { color: #fff !important; font-size: clamp(1.8rem, 4vw, 3.15rem) !important;
+        line-height: 1.12 !important; max-width: 850px; margin: 1.1rem 0 !important; }
+    .weather-hero h1 span { color: #9edcff; }
+    .weather-hero p, .weather-hero .hero-footnote { color: #edf7ff !important; }
+    .hero-label { display: inline-block; width: fit-content; padding: .55rem .9rem;
+        border: 1px solid rgba(255,255,255,.35); border-radius: 30px;
+        background: rgba(255,255,255,.15); color: #fff; font-size: .85rem; font-weight: 700; }
+    .hero-description { max-width: 650px; font-size: 1.05rem; line-height: 1.65; margin: .2rem 0 1.6rem; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .25rem; }
+    .hero-stat { min-width: 145px; display: flex; flex-direction: column; gap: .15rem;
+        padding: .9rem 1.2rem; border-radius: 14px; color: #fff;
+        background: rgba(235, 246, 255, .88); border: 1px solid rgba(255,255,255,.7);
+        backdrop-filter: blur(8px); }
+    .hero-stat strong { color: #123d82; font-size: 1.55rem; }
+    .hero-stat span { color: #315783; font-size: .86rem; }
+    .hero-footnote { margin-top: 1.5rem; font-size: .76rem; font-weight: 700; letter-spacing: .12em; }
+
     /* Sidebar */
     [data-testid="stSidebar"] { background: #eef5ff; border-right: 1px solid #dce8f8; }
     [data-testid="stSidebar"] > div:first-child { padding-top: 1.5rem; }
@@ -267,7 +296,28 @@ if st.session_state.get("R") is not None:
 # HALAMAN: BERANDA
 # ---------------------------------------------------------------------------
 def page_beranda():
-    st.title(JUDUL_EN)
+    jumlah_data = len(st.session_state.get("df_raw")) if st.session_state.get("df_raw") is not None else 4383
+    st.markdown(
+        f"""
+        <section class="weather-hero">
+            <div class="hero-label">🌦️  PENELITIAN ANALISIS CUACA</div>
+            <h1>Clustering Algorithm Comparison<br>and Seasonal Validation for<br>
+                <span>Daily Weather Patterns in Bima Regency</span>
+            </h1>
+            <p class="hero-description">
+                Analisis pola cuaca harian Kabupaten Bima menggunakan berbagai algoritma
+                klasterisasi dan validasi musiman berbasis data NASA POWER.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat"><strong>{jumlah_data:,}</strong><span>Data Harian</span></div>
+                <div class="hero-stat"><strong>4</strong><span>Algoritma</span></div>
+                <div class="hero-stat"><strong>2014–2025</strong><span>Periode Data</span></div>
+            </div>
+            <div class="hero-footnote">KABUPATEN BIMA · NUSA TENGGARA BARAT</div>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
     st.caption(f"Judul pada notebook penelitian: {JUDUL_ID}")
     info = [f"**{k.capitalize()}**: {v}" for k, v in ARTIKEL.items() if v]
     if info:
